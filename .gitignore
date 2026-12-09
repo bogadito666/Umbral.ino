@@ -1,0 +1,14 @@
+# Carpetas compiladas y temporales de Java / Eclipse
+build/
+target/
+bin/
+.settings/
+.classpath
+.project
+*.class
+*.war
+*.ear
+
+# Archivos temporales del sistema operativo
+.DS_Store
+Thumbs.db
