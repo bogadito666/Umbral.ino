@@ -13,7 +13,7 @@
     
     <!-- Iconos Lucide -->
     <script src="https://unpkg.com/lucide@latest"></script>
-    <link rel="stylesheet" href="${pageContext.request.contextPath}/estilos/aire.css?v=27">
+   <link rel="stylesheet" href="${pageContext.request.contextPath}/estilos/aire.css?v=29">
 </head>
 <body>
 
@@ -444,7 +444,7 @@
 
                 <!-- ABAJO: TEXTO EXPLICATIVO DEL PASO ACTUAL -->
                 <div class="wizard-text-stage">
-                    <h3 id="wizTitle">01. Reposo Inteligente (Bajo Consumo)</h3>
+                    <♣h3 id="wizTitle">01. Reposo Inteligente (Bajo Consumo)</h3>
                     <p id="wizDesc">
                         Cuando el aire de tu habitación está limpio y estable, UMBRAL entra en modo de suspensión inteligente. Así evita desgastar los sensores internos y ahorra energía mientras vigila en segundo plano.
                     </p>
@@ -608,5 +608,13 @@
                 <span class="meta-sep">//</span>
                 <a href="#inicio" class="back-to-top-link">SUBIR ↑</a>
             </div>
-        </div>
-    </footer>
+      </footer>
+
+    <script src="${pageContext.request.contextPath}/js/script.js?v=5"></script>
+    <script>
+        if (typeof lucide !== 'undefined') {
+            lucide.createIcons();
+        }
+    </script>
+</body>
+</html>

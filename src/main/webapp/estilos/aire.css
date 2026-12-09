@@ -1,5 +1,5 @@
 /* ==========================================================================
-   UMBRAL — HOJA DE ESTILOS COMPACTA Y UNIFICADA (V27)
+   UMBRAL — HOJA DE ESTILOS COMPACTA Y UNIFICADA (V29)
    ========================================================================== */
 :root {
     --bg-dark: #070a10; --bg-surface: #0c111b; --bg-panel: #101724;
@@ -12,8 +12,8 @@
 html { scroll-behavior: smooth; scroll-padding-top: 84px; }
 body {
     background: var(--bg-dark); color: var(--white); overflow-x: hidden;
-    background-image: linear-gradient(rgba(255,255,255,.02) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.02) 1px, transparent 1px);
-    background-size: 48px 48px;
+    background-image: linear-gradient(rgba(255,255,255,.075) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.075) 1px, transparent 1px);
+    background-size: 48px 48px; animation: gridDrift 4.5s linear infinite;
 }
 
 /* TIPOGRAFÍAS COMPARTIDAS */
@@ -61,8 +61,8 @@ body {
 
 .hero-product-col, .logo-interactive-stage { display: flex; align-items: center; justify-content: center; }
 .logo-interactive-stage { position: relative; width: 360px; height: 360px; }
-.stage-reticle { position: absolute; width: 340px; height: 340px; border-radius: 50%; border: 1px dashed rgba(255,255,255,.14); pointer-events: none; }
-.glow-backdrop { position: absolute; width: 210px; height: 210px; border-radius: 50%; background: var(--neon-cyan); filter: blur(60px); opacity: 0.28; transition: background 0.5s; }
+.stage-reticle { position: absolute; width: 340px; height: 340px; border-radius: 50%; border: 1.5px dashed rgba(255,255,255,.28); pointer-events: none; animation: reticleSpin 20s linear infinite; }
+.glow-backdrop { position: absolute; width: 210px; height: 210px; border-radius: 50%; background: var(--neon-cyan); filter: blur(60px); opacity: 0.28; transition: background 0.5s; pointer-events: none; }
 .umbral-logo-wrapper { position: relative; width: 325px; height: 305px; transition: transform 0.8s cubic-bezier(.22,1,.36,1); }
 .logo-svg-pure { width: 100%; height: 100%; overflow: visible; transition: transform 1s cubic-bezier(.22,1,.36,1); }
 .svg-ring { fill: none; stroke: var(--neon-cyan); stroke-width: 2.5; opacity: 0.75; filter: drop-shadow(0 0 8px var(--neon-cyan)); transform: rotate(-10deg); transform-origin: center; transition: 0.5s; }
@@ -142,23 +142,36 @@ body {
 .story-main-subtitle.subtitle-danger::before { background: var(--neon-red); box-shadow: 0 0 10px var(--neon-red); }
 
 .story-card h3, .comp-card h3, .anatomy-text-box h3, .health-card h3, .wizard-text-stage h3 { font-size: 1.42rem; font-weight: 700; color: #fff; letter-spacing: -0.2px; padding-bottom: 10px; margin-bottom: 14px; border-bottom: 1px solid rgba(255,255,255,.08); }
-
-/* 5. PROPÓSITO, COMPARACIÓN OMS Y SALUD */
-.story-cards-grid { display: flex; flex-direction: column; gap: 24px; }
-.story-card, .comp-card, .health-card { background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: 12px; transition: 0.25s; }
-.story-card { padding: 34px 44px; position: relative; overflow: hidden; }
-.story-card::after { position: absolute; right: 36px; top: 50%; transform: translateY(-50%); font-size: 6.5rem; font-weight: 800; opacity: 0.04; pointer-events: none; }
-.card-yellow { border-left: 5px solid var(--neon-yellow); } .card-yellow::after { content: "01"; color: var(--neon-yellow); }
-.card-red { border-left: 5px solid var(--neon-red); } .card-red::after { content: "02"; color: var(--neon-red); }
-.card-cyan { border-left: 5px solid var(--neon-cyan); } .card-cyan::after { content: "03"; color: var(--neon-cyan); }
-.story-card:hover { transform: translateX(4px); border-color: var(--border-strong); }
 .story-card-header, .comp-top-row, .health-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
-.story-text { font-size: 1.02rem; color: var(--text-body); line-height: 1.78; max-width: 92%; }
 
-.comparison-grid, .health-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
-.comp-card { border-top: 3px solid var(--neon-cyan); padding: 28px 26px; display: flex; flex-direction: column; justify-content: space-between; }
-.comp-step-2 { border-top-color: var(--neon-yellow); } .comp-step-3 { border-top-color: var(--neon-red); }
-.comp-card:hover, .health-card:hover { transform: translateY(-4px); border-color: var(--border-strong); }
+/* 5A. HISTORIA: FRANJAS ABIERTAS ESCALONADAS + HAZ VERTICAL */
+.story-cards-grid { display: flex; flex-direction: column; gap: 26px; }
+.story-card { border: none; border-left: 4px solid var(--neon-cyan); border-radius: 0 28px 28px 0; padding: 28px 36px; position: relative; overflow: hidden; transition: transform 0.35s ease; }
+.story-card::before { content: ""; position: absolute; left: 0; top: -40%; width: 4px; height: 40%; background: #fff; box-shadow: 0 0 14px #fff; animation: storyBeam 3.6s ease-in-out infinite; }
+.story-card::after { position: absolute; right: 32px; top: 50%; transform: translateY(-50%); font-size: 6rem; font-weight: 800; opacity: 0.05; pointer-events: none; }
+.card-yellow { border-left-color: var(--neon-yellow); background: linear-gradient(90deg, rgba(255,204,0,.09) 0%, rgba(12,17,27,.45) 68%, transparent 100%); }
+.card-yellow::after { content: "01"; color: var(--neon-yellow); }
+.card-red { border-left-color: var(--neon-red); margin-left: 34px; background: linear-gradient(90deg, rgba(255,42,75,.1) 0%, rgba(12,17,27,.45) 68%, transparent 100%); }
+.card-red::before { animation-delay: 1.2s; } .card-red::after { content: "02"; color: var(--neon-red); }
+.card-cyan { border-left-color: var(--neon-cyan); margin-left: 68px; background: linear-gradient(90deg, rgba(0,210,255,.09) 0%, rgba(12,17,27,.45) 68%, transparent 100%); }
+.card-cyan::before { animation-delay: 2.4s; } .card-cyan::after { content: "03"; color: var(--neon-cyan); }
+.story-card:hover { transform: translateX(10px); }
+.story-text { font-size: 1.02rem; color: var(--text-body); line-height: 1.78; max-width: 90%; }
+
+/* 5B. COMPARACIÓN OMS: MÓDULOS OCTOGONALES BISELADOS + ESCÁNER LÁSER */
+.comparison-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.comp-card {
+    background: repeating-linear-gradient(-45deg, rgba(255,255,255,.018) 0px, rgba(255,255,255,.018) 6px, transparent 6px, transparent 14px), var(--bg-panel);
+    clip-path: polygon(20px 0%, calc(100% - 20px) 0%, 100% 20px, 100% calc(100% - 20px), calc(100% - 20px) 100%, 20px 100%, 0% calc(100% - 20px), 0% 20px);
+    box-shadow: inset 0 0 0 1.5px rgba(0,210,255,.35); padding: 30px 26px; display: flex; flex-direction: column; justify-content: space-between;
+    position: relative; overflow: hidden; transition: transform 0.35s ease;
+}
+.comp-step-2 { box-shadow: inset 0 0 0 1.5px rgba(255,204,0,.38); }
+.comp-step-3 { box-shadow: inset 0 0 0 1.5px rgba(255,42,75,.4); }
+.comp-card::after { content: ""; position: absolute; left: 0; top: -5%; width: 100%; height: 2px; background: linear-gradient(90deg, transparent, var(--neon-cyan), transparent); box-shadow: 0 0 12px var(--neon-cyan); animation: laserSweep 4.2s linear infinite; pointer-events: none; }
+.comp-step-2::after { background: linear-gradient(90deg, transparent, var(--neon-yellow), transparent); box-shadow: 0 0 12px var(--neon-yellow); animation-delay: 1.4s; }
+.comp-step-3::after { background: linear-gradient(90deg, transparent, var(--neon-red), transparent); box-shadow: 0 0 12px var(--neon-red); animation-delay: 2.8s; }
+.comp-card:hover { transform: translateY(-6px) scale(1.015); }
 .comp-icon { width: 20px; height: 20px; color: var(--text-muted); }
 .comp-desc, .health-card p { font-size: 0.94rem; color: var(--text-body); line-height: 1.68; }
 .comp-desc { margin-bottom: 20px; }
@@ -167,25 +180,35 @@ body {
 .comp-formula-box code { color: var(--neon-cyan); }
 .comp-step-2 .comp-formula-box code { color: var(--neon-yellow); }
 .comp-step-3 .comp-formula-box code { color: var(--neon-red); }
-.health-card { border-color: rgba(255,42,75,.22); border-left: 4px solid var(--neon-red); padding: 28px 26px; }
-.health-icon { width: 20px; height: 20px; color: var(--neon-red); }
 
-/* 6. SENSORES Y COMPONENTES (BENTO SIN HUECOS) */
+/* 5C. IMPACTO SALUD: PANELES CLÍNICOS EN ESCUADRA + LATIDO BIOMÉTRICO ECG */
+.health-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; }
+.health-card { background: radial-gradient(circle at top right, rgba(255,42,75,.13), rgba(12,17,27,.94) 70%); border: none; border-left: 4px solid var(--neon-red); border-bottom: 2px solid rgba(255,42,75,.45); border-radius: 0 34px 0 14px; padding: 28px 26px; transition: transform 0.3s ease, background 0.3s ease; }
+.health-card:hover { transform: translateY(-5px); background: radial-gradient(circle at top right, rgba(255,42,75,.21), rgba(12,17,27,.98) 72%); }
+.health-icon { width: 22px; height: 22px; color: var(--neon-red); animation: ecgHeartbeat 2.2s infinite ease-in-out; }
+.health-card:nth-child(2) .health-icon { animation-delay: 0.5s; }
+.health-card:nth-child(3) .health-icon { animation-delay: 1s; }
+
+/* 6. SENSORES Y COMPONENTES: CÁPSULAS ASIMÉTRICAS DE CRISTAL + LEVITACIÓN */
 .anatomy-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 26px; align-items: stretch; }
-.anatomy-card { background: linear-gradient(165deg, rgba(16,23,36,.96), rgba(9,13,22,.99)); border: 1px solid var(--border-subtle); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; position: relative; box-shadow: 0 18px 42px rgba(0,0,0,.55); transition: 0.3s; }
-.anatomy-card:hover { transform: translateY(-3px); border-color: var(--border-strong); }
-.anatomy-card::after { content: "+"; position: absolute; bottom: 10px; right: 14px; font-size: 0.85rem; color: rgba(255,255,255,.22); pointer-events: none; }
-.anatomy-grid .anatomy-card:nth-child(1) { grid-column: 1 / -1; display: grid; grid-template-columns: 380px 1fr; border-top: 3px solid var(--neon-cyan); }
-.anatomy-grid .anatomy-card:nth-child(2) { border-top: 3px solid var(--neon-yellow); }
-.anatomy-grid .anatomy-card:nth-child(3) { border-top: 3px solid var(--neon-red); }
+.anatomy-card {
+    background: rgba(16,23,36,.76); backdrop-filter: blur(12px); border: 1px solid rgba(0,210,255,.24); border-top: 3px solid var(--neon-cyan);
+    border-radius: 40px 8px 40px 8px; overflow: hidden; display: flex; flex-direction: column; position: relative;
+    box-shadow: 0 18px 42px rgba(0,0,0,.55); animation: hardwareFloat 5s ease-in-out infinite; transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+.anatomy-card:hover { border-color: rgba(0,210,255,.6); box-shadow: 0 22px 48px rgba(0,210,255,.15); }
+.anatomy-card::after { content: "+"; position: absolute; bottom: 12px; right: 18px; font-size: 0.85rem; color: rgba(255,255,255,.25); pointer-events: none; }
+.anatomy-grid .anatomy-card:nth-child(1) { grid-column: 1 / -1; display: grid; grid-template-columns: 380px 1fr; }
+.anatomy-grid .anatomy-card:nth-child(2) { border-radius: 8px 40px 8px 40px; border-top-color: var(--neon-yellow); animation-delay: 1.6s; }
+.anatomy-grid .anatomy-card:nth-child(3) { border-top-color: var(--neon-red); animation-delay: 3.2s; }
 
-.anatomy-visual-box, .wizard-visual-stage { position: relative; background: linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px), var(--bg-dark); background-size: 20px 20px, 20px 20px, 100% 100%; display: flex; align-items: center; justify-content: center; padding: 18px; }
+.anatomy-visual-box, .wizard-visual-stage { position: relative; background: linear-gradient(rgba(255,255,255,.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.03) 1px, transparent 1px), var(--bg-dark); background-size: 20px 20px, 20px 20px, 100% 100%; display: flex; align-items: center; justify-content: center; padding: 18px; }
 .anatomy-visual-box { height: 195px; border-bottom: 1px solid var(--border-subtle); }
 .anatomy-grid .anatomy-card:nth-child(1) .anatomy-visual-box { height: 100%; min-height: 270px; border-bottom: none; border-right: 1px solid var(--border-subtle); }
 .anatomy-svg { width: 100%; height: 100%; max-width: 300px; }
 
-.visual-caption-tag { position: absolute; top: 12px; left: 12px; color: var(--neon-cyan); background: rgba(7,10,16,.92); border: 1px solid rgba(0,210,255,.35); padding: 4px 10px; }
-.visual-caption-tag.tag-yellow { color: var(--neon-yellow); border-color: rgba(255,204,0,.35); }
+.visual-caption-tag { position: absolute; top: 14px; left: 22px; color: var(--neon-cyan); background: rgba(7,10,16,.92); border: 1px solid rgba(0,210,255,.35); padding: 4px 10px; border-radius: 5px; }
+.visual-caption-tag.tag-yellow { color: var(--neon-yellow); border-color: rgba(255,204,0,.35); left: 14px; }
 .visual-caption-tag.tag-red { color: var(--neon-red); border-color: rgba(255,42,75,.35); }
 
 .svg-casing { fill: #0e1624; stroke: rgba(0,210,255,.55); stroke-width: 2.5; }
@@ -253,15 +276,21 @@ body {
 .footer-mail-link:hover { border-color: var(--neon-cyan); color: var(--neon-cyan); }
 .footer-socials { display: flex; gap: 10px; }
 .social-btn { width: 38px; height: 38px; border-radius: 8px; background: var(--bg-panel); border: 1px solid var(--border-subtle); color: var(--text-body); display: inline-flex; align-items: center; justify-content: center; text-decoration: none; transition: 0.2s; }
-
 .social-btn:hover { color: #070a10; background: var(--neon-cyan); border-color: var(--neon-cyan); transform: translateY(-2px); }
+.footer-legal-note { max-width: 1200px; width: 92%; margin: 0 auto 22px; padding: 14px 18px; background: rgba(255,255,255,.02); border: 1px solid var(--border-subtle); border-radius: 8px; font-size: 0.8rem; line-height: 1.6; color: var(--text-muted); }
 .footer-bottom-bar { max-width: 1200px; width: 92%; margin: 0 auto; padding-top: 22px; border-top: 1px solid var(--border-subtle); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; font-size: 0.82rem; }
 .footer-bottom-meta { font-size: 0.75rem; display: flex; align-items: center; gap: 10px; }
 .meta-sep { color: var(--border-strong); }
 .back-to-top-link { color: var(--neon-cyan); text-decoration: none; font-weight: 800; }
 .back-to-top-link:hover { text-decoration: underline; }
 
-/* ANIMACIONES */
+/* ANIMACIONES ÚNICAS */
+@keyframes gridDrift { 0% { background-position: 0 0; } 100% { background-position: 48px 48px; } }
+@keyframes reticleSpin { 0% { transform: rotate(0deg) scale(.98); opacity: .45; } 50% { transform: rotate(180deg) scale(1.02); opacity: .85; } 100% { transform: rotate(360deg) scale(.98); opacity: .45; } }
+@keyframes storyBeam { 0% { top: -40%; opacity: 0; } 30%, 70% { opacity: 1; } 100% { top: 110%; opacity: 0; } }
+@keyframes laserSweep { 0% { top: -5%; opacity: 0; } 15%, 85% { opacity: .9; } 100% { top: 105%; opacity: 0; } }
+@keyframes hardwareFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+@keyframes ecgHeartbeat { 0%, 100% { transform: scale(1); filter: drop-shadow(0 0 2px rgba(255,42,75,.3)); } 14% { transform: scale(1.28); filter: drop-shadow(0 0 10px rgba(255,42,75,.95)); } 28% { transform: scale(1.04); } 42% { transform: scale(1.22); filter: drop-shadow(0 0 8px rgba(255,42,75,.85)); } 65% { transform: scale(1); } }
 @keyframes pulseGlow { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.3); opacity: 0.5; } }
 @keyframes hudReveal { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
 @keyframes dashMove { to { stroke-dashoffset: -28; } }
@@ -278,6 +307,7 @@ body {
     .hero-split-container, .comparison-grid, .anatomy-grid, .health-grid, .footer-grid,
     .anatomy-grid .anatomy-card:nth-child(1), .anatomy-grid .anatomy-card:nth-child(1) .sensor-hardware-list { grid-template-columns: 1fr; }
     .hero-split-container { text-align: center; } .hero-desc { margin-inline: auto; }
+    .story-card.card-red, .story-card.card-cyan { margin-left: 0; }
     .anatomy-grid .anatomy-card:nth-child(1) .anatomy-visual-box { height: 195px; min-height: unset; border-right: none; border-bottom: 1px solid var(--border-subtle); }
 }
 
