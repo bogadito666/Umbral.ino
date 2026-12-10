@@ -13,7 +13,9 @@
     
     <!-- Iconos Lucide -->
     <script src="https://unpkg.com/lucide@latest"></script>
-   <link rel="stylesheet" href="${pageContext.request.contextPath}/estilos/aire.css?v=29">
+    
+    <!-- Hoja de Estilos V31 (Versión Final con animaciones y responsive móvil) -->
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/estilos/aire.css?v=31">
 </head>
 <body>
 
@@ -21,10 +23,8 @@
     <header class="navbar">
         <div class="nav-container">
             <div class="brand-logo-group" onclick="resetView()">
-                <img src="${pageContext.request.contextPath}/UNBRAL.PNG" 
-                     onerror="if(!this.dataset.t){this.dataset.t=1;this.src='${pageContext.request.contextPath}/imagenes/UNBRAL.PNG';}else if(this.dataset.t==1){this.dataset.t=2;this.src='${pageContext.request.contextPath}/img/UNBRAL.PNG';}else if(this.dataset.t==2){this.dataset.t=3;this.src='${pageContext.request.contextPath}/unbral.png';}else{this.style.display='none';}"
-                     alt="Logo UMBRAL" 
-                     class="navbar-brand-img">
+                <!-- Recuerda renombrar tu imagen a umbral-logo.png en la carpeta -->
+                <img src="${pageContext.request.contextPath}/img/UMBRAL.PNG" alt="Logo UMBRAL" class="navbar-brand-img">
                 <div class="brand-text-col">
                     <div class="brand-text">UMBRAL</div>
                     <span class="brand-sub">SYS // MONITOREO DE AIRE</span>
@@ -210,7 +210,7 @@
         </div>
     </section>
 
-    <!-- SECCIÓN 3: NUESTRA HISTORIA EN FILAS LARGAS -->
+    <!-- SECCIÓN 3: NUESTRA HISTORIA -->
     <section class="story-section" id="historia">
         <div class="story-container">
             <div class="section-kicker">01 // PROPÓSITO DEL PROYECTO</div>
@@ -220,7 +220,6 @@
             </p>
 
             <div class="story-cards-grid">
-
                 <!-- FILA 1: AMARILLO -->
                 <div class="story-card card-yellow">
                     <div class="story-card-header">
@@ -256,7 +255,6 @@
                         Una advertencia solo es útil si viene acompañada de una solución. La verdadera razón de ser de UMBRAL es darte <span class="txt-cyan">tranquilidad y control</span>: en lugar de mostrarte números difíciles de entender, traducimos las lecturas en indicaciones sencillas —como cuántos minutos ventilar o cuándo encender un purificador—. Queremos que recuperes el control del aire que respiras en tu espacio.
                     </p>
                 </div>
-
             </div>
         </div>
     </section>
@@ -271,7 +269,6 @@
             </p>
 
             <div class="comparison-grid">
-
                 <!-- PASO 1: LECTURA DE SENSORES -->
                 <div class="comp-card comp-step-1">
                     <div class="comp-top-row">
@@ -316,7 +313,6 @@
                         <span>OUT:</span> <code>Estado_Visual + Guía_de_Acción</code>
                     </div>
                 </div>
-
             </div>
         </div>
     </section>
@@ -331,7 +327,6 @@
             </p>
 
             <div class="anatomy-grid">
-
                 <!-- TARJETA 1: MATRIZ DE SENSORES INTEGRADOS -->
                 <div class="anatomy-card">
                     <div class="anatomy-visual-box">
@@ -359,10 +354,10 @@
                             Para detectar todas las partículas y gases perjudiciales que ingresan por las rejillas, UMBRAL integra sensores dedicados:
                         </p>
                         <ul class="sensor-hardware-list">
-                            <li><strong>Sensor Láser de Partículas (PM2.5 / PM10):</strong> Detecta polvo fino, polen, hollín y humo en suspensión.</li>
-                            <li><strong>Sensor NDIR Infrarrojo (CO₂):</strong> Mide la acumulación de dióxido de carbono y falta de ventilación.</li>
-                            <li><strong>Sensor de Gases Tóxicos (CO / COV):</strong> Identifica monóxido de carbono, vapores químicos y gases nocivos.</li>
-                            <li><strong>Sensor Ambiental (Temp / Humedad):</strong> Compensa variaciones climáticas para evitar lecturas falsas.</li>
+                            <li><strong>Sensor Láser (PM2.5/PM10):</strong> Detecta polvo fino, polen, hollín y humo en suspensión.</li>
+                            <li><strong>Sensor NDIR (CO₂):</strong> Mide la acumulación de dióxido de carbono y falta de ventilación.</li>
+                            <li><strong>Sensor de Gases (CO/COV):</strong> Identifica monóxido de carbono, vapores y gases nocivos.</li>
+                            <li><strong>Sensor Ambiental (Temp/Hum):</strong> Compensa variaciones para evitar lecturas falsas.</li>
                         </ul>
                     </div>
                 </div>
@@ -381,13 +376,13 @@
                             <rect x="130" y="60" width="60" height="60" rx="6" class="svg-chip-inner" />
                             <text x="160" y="94" text-anchor="middle" class="svg-chip-text">UMBRAL</text>
                         </svg>
-                        <span class="visual-caption-tag tag-yellow">MOD 02 // PROCESAMIENTO OMS</span>
+                        <span class="visual-caption-tag tag-yellow">MOD 02 // PROCESAMIENTO</span>
                     </div>
 
                     <div class="anatomy-text-box">
-                        <h3>2. Análisis y Filtrado Inteligente</h3>
+                        <h3>2. Análisis Inteligente</h3>
                         <p>
-                            Las señales eléctricas de los sensores viajan al microcontrolador central, que elimina lecturas falsas por humedad o cambios bruscos de temperatura y contrasta los datos reales contra los límites saludables de la <span class="txt-yellow">OMS</span> en milisegundos.
+                            Las señales viajan al microcontrolador central, que elimina lecturas falsas y contrasta los datos reales contra los límites saludables de la <span class="txt-yellow">OMS</span> en milisegundos.
                         </p>
                     </div>
                 </div>
@@ -403,26 +398,25 @@
                             <path d="M 245 65 A 25 25 0 0 1 245 115" class="svg-signal-arc arc-1" />
                             <path d="M 260 52 A 42 42 0 0 1 260 128" class="svg-signal-arc arc-2" />
                         </svg>
-                        <span class="visual-caption-tag tag-red">MOD 03 // ALERTA Y RESPUESTA</span>
+                        <span class="visual-caption-tag tag-red">MOD 03 // ALERTA</span>
                     </div>
 
                     <div class="anatomy-text-box">
-                        <h3>3. Respuesta Lumínica Inmediata</h3>
+                        <h3>3. Respuesta Lumínica</h3>
                         <p>
-                            Según el resultado del diagnóstico, el dispositivo ilumina su matriz triangular en <span class="txt-cyan">Azul</span> (aire seguro), <span class="txt-yellow">Amarillo</span> (ventilar el espacio) o <span class="txt-red">Rojo</span> (alerta crítica), brindando una señal clara que cualquiera puede entender al instante.
+                            El dispositivo ilumina su matriz en <span class="txt-cyan">Azul</span> (seguro), <span class="txt-yellow">Amarillo</span> (ventilar) o <span class="txt-red">Rojo</span> (crítico), brindando una señal clara al instante.
                         </p>
                     </div>
                 </div>
-
             </div>
         </div>
     </section>
 
-    <!-- SECCIÓN 6: RECORRIDO INTERACTIVO POR PASOS CON BOTÓN MANUAL -->
+    <!-- SECCIÓN 6: RECORRIDO INTERACTIVO POR PASOS -->
     <section class="step-wizard-section" id="ciclo">
         <div class="wizard-container">
             <div class="section-kicker">04 // SECUENCIA DE OPERACIÓN</div>
-            <h2 class="story-main-title">Ciclo operativo de <span class="highlight-cyan">UMBRAL</span> por etapas</h2>
+            <h2 class="story-main-title">Ciclo operativo de <span class="highlight-cyan">UMBRAL</span></h2>
             <p class="story-main-subtitle">
                 Avanza manualmente con los controles para inspeccionar cómo trabaja el dispositivo <span class="txt-cyan">desde el reposo hasta la estabilización</span>.
             </p>
@@ -439,12 +433,12 @@
                     </div>
                 </div>
 
-                <!-- ARRIBA: DIBUJO ANIMADO DEL PASO ACTUAL -->
+                <!-- DIBUJO ANIMADO DEL PASO ACTUAL -->
                 <div class="wizard-visual-stage" id="wizVisualStage"></div>
 
-                <!-- ABAJO: TEXTO EXPLICATIVO DEL PASO ACTUAL -->
+                <!-- TEXTO EXPLICATIVO DEL PASO ACTUAL (LIMPIO, SIN EL SÍMBOLO ♣) -->
                 <div class="wizard-text-stage">
-                    <♣h3 id="wizTitle">01. Reposo Inteligente (Bajo Consumo)</h3>
+                    <h3 id="wizTitle">01. Reposo Inteligente (Bajo Consumo)</h3>
                     <p id="wizDesc">
                         Cuando el aire de tu habitación está limpio y estable, UMBRAL entra en modo de suspensión inteligente. Así evita desgastar los sensores internos y ahorra energía mientras vigila en segundo plano.
                     </p>
@@ -464,53 +458,51 @@
         </div>
     </section>
 
-    <!-- SECCIÓN 7: CAUSAS E IMPACTO EN LA SALUD POR MALA CALIDAD DEL AIRE -->
+    <!-- SECCIÓN 7: IMPACTO EN LA SALUD -->
     <section class="health-impact-section" id="impacto-salud">
         <div class="health-impact-container">
             <div class="section-kicker badge-danger">05 // IMPACTO CLÍNICO Y PREVENCIÓN</div>
             <h2 class="story-main-title">Por qué la mala calidad del aire <span class="highlight-red">cobra vidas</span></h2>
             <p class="story-main-subtitle subtitle-danger">
-                Según la Organización Mundial de la Salud, <span class="txt-red">millones de muertes prematuras al año</span> están vinculadas directamente a la exposición prolongada a contaminantes invisibles.
+                Según la Organización Mundial de la Salud, <span class="txt-red">millones de muertes prematuras al año</span> están vinculadas directamente a la exposición a contaminantes invisibles.
             </p>
 
             <div class="health-grid">
-
                 <!-- CAUSA 1 -->
                 <div class="health-card">
                     <div class="health-header">
                         <span class="health-tag">CAUSA 01 // MICROPARTÍCULAS</span>
                         <i data-lucide="wind" class="health-icon"></i>
                     </div>
-                    <h3>Infiltración de PM2.5 en el torrente sanguíneo</h3>
+                    <h3>Infiltración de PM2.5 en sangre</h3>
                     <p>
-                        Las partículas ultrafinas <span class="txt-red">PM2.5</span> son tan pequeñas que atraviesan los filtros naturales de la nariz y la garganta, llegan hasta los alvéolos pulmonares y pasan directo a la sangre, provocando inflamación crónica e insuficiencia respiratoria.
+                        Las partículas ultrafinas <span class="txt-red">PM2.5</span> atraviesan los filtros naturales, llegan a los alvéolos pulmonares y pasan a la sangre, provocando inflamación crónica e insuficiencia respiratoria.
                     </p>
                 </div>
 
                 <!-- CAUSA 2 -->
                 <div class="health-card">
                     <div class="health-header">
-                        <span class="health-tag">CAUSA 02 // RIESGO CARDIOVASCULAR</span>
+                        <span class="health-tag">CAUSA 02 // CARDIOVASCULAR</span>
                         <i data-lucide="heart-pulse" class="health-icon"></i>
                     </div>
-                    <h3>Infartos y accidentes cerebrovasculares</h3>
+                    <h3>Infartos y ACV</h3>
                     <p>
-                        La exposición constante a aire viciado y gases tóxicos endurece las arterias, eleva la presión arterial y dispara el riesgo de <span class="txt-red">cardiopatías isquémicas y derrames cerebrales</span>, siendo una de las principales causas de mortalidad silenciosa en ciudades.
+                        La exposición constante a aire viciado endurece las arterias, eleva la presión y dispara el riesgo de <span class="txt-red">cardiopatías y derrames cerebrales</span>, siendo una principal causa de mortalidad silenciosa.
                     </p>
                 </div>
 
                 <!-- CAUSA 3 -->
                 <div class="health-card">
                     <div class="health-header">
-                        <span class="health-tag">CAUSA 03 // ENFERMEDADES CRÓNICAS</span>
+                        <span class="health-tag">CAUSA 03 // CRÓNICAS</span>
                         <i data-lucide="alert-triangle" class="health-icon"></i>
                     </div>
-                    <h3>EPOC, cáncer de pulmón y crisis agudas</h3>
+                    <h3>EPOC y crisis agudas</h3>
                     <p>
-                        Respirar contaminantes en espacios cerrados sin ventilación agrava el <span class="txt-red">asma severa</span>, desencadena enfermedad pulmonar obstructiva crónica (EPOC) y afecta de forma crítica a niños, embarazadas y adultos mayores.
+                        Respirar contaminantes en espacios cerrados sin ventilación agrava el <span class="txt-red">asma severa</span>, desencadena EPOC y afecta críticamente a niños, embarazadas y adultos mayores.
                     </p>
                 </div>
-
             </div>
         </div>
     </section>
@@ -526,11 +518,11 @@
         </div>
     </section>
 
-    <!-- FOOTER CORPORATIVO -->
+    <!-- FOOTER CORPORATIVO (NUEVO V31 - TIKTOK Y LINKS LEGALES) -->
     <footer class="site-footer">
         <div class="footer-grid">
             
-            <!-- COLUMNA 1: IDENTIDAD Y REDES -->
+            <!-- COLUMNA 1: IDENTIDAD Y SISTEMA -->
             <div class="footer-col">
                 <div class="footer-logo-row" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
                     <span class="footer-brand-name">UMBRAL</span>
@@ -539,20 +531,6 @@
                 <p class="footer-about">
                     Soluciones inteligentes de monitoreo ambiental preventivo para hogares, oficinas y espacios educativos.
                 </p>
-                <div class="footer-socials">
-                    <a href="#inicio" class="social-btn" aria-label="GitHub" title="GitHub">
-                        <i data-lucide="github"></i>
-                    </a>
-                    <a href="#inicio" class="social-btn" aria-label="Instagram" title="Instagram">
-                        <i data-lucide="instagram"></i>
-                    </a>
-                    <a href="#inicio" class="social-btn" aria-label="X" title="X">
-                        <i data-lucide="twitter"></i>
-                    </a>
-                    <a href="#inicio" class="social-btn" aria-label="LinkedIn" title="LinkedIn">
-                        <i data-lucide="linkedin"></i>
-                    </a>
-                </div>
             </div>
 
             <!-- COLUMNA 2: PLATAFORMA -->
@@ -572,33 +550,32 @@
             <div class="footer-col">
                 <h4 class="footer-heading">LEGAL Y SEGURIDAD</h4>
                 <ul class="footer-links-list">
-                    <li><a href="#aviso-legal" onclick="event.preventDefault();">Términos y Condiciones</a></li>
-                    <li><a href="#privacidad" onclick="event.preventDefault();">Política de Privacidad</a></li>
-                    <li><a href="#exencion" onclick="event.preventDefault();">Aviso de Uso Preventivo</a></li>
-                    <li><a href="#normativa" onclick="event.preventDefault();">Referencia Guías OMS</a></li>
+                    <li><a href="terminos.jsp">Términos y Condiciones</a></li>
+                    <li><a href="privacidad.html">Política de Privacidad</a></li>
+                    <li><a href="aviso.html">Aviso de Uso Preventivo</a></li>
+                    <li><a href="normativa.html">Referencia Guías OMS</a></li>
                 </ul>
             </div>
 
-            <!-- COLUMNA 4: CONTACTO Y SOPORTE -->
+            <!-- COLUMNA 4: REDES OFICIALES -->
             <div class="footer-col">
-                <h4 class="footer-heading">CONTACTO</h4>
+                <h4 class="footer-heading">REDES SOCIALES</h4>
                 <p class="footer-contact-text">
-                    Atención institucional, consultas de implementación y soporte técnico:
+                    Sigue nuestro desarrollo, actualizaciones de firmware y novedades del proyecto en nuestra cuenta oficial:
                 </p>
-                <a href="mailto:contacto@umbral-tech.org" class="footer-mail-link">
-                    <i data-lucide="mail"></i> contacto@umbral-tech.org
+                <a href="https://www.tiktok.com/@umbral_tc?is_from_webapp=1&sender_device=pc" target="_blank" rel="noopener noreferrer" class="footer-mail-link">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 8px;">
+                        <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"></path>
+                    </svg>
+                    Seguir a @umbral_tc
                 </a>
-                <div class="footer-status-box">
-                    <span class="live-dot"></span>
-                    <span>SERVICIO OPERATIVO 24/7</span>
-                </div>
             </div>
 
         </div>
 
         <!-- AVISO PREVENTIVO Y BARRA INFERIOR -->
         <div class="footer-legal-note">
-            Aviso importante: UMBRAL es una herramienta de monitoreo ambiental y prevención preventiva. Sus alertas se basan en parámetros de referencia internacional y no sustituyen diagnóstico, equipamiento médico ni sistemas industriales certificados de emergencia.
+            Aviso importante: UMBRAL es una herramienta de monitoreo ambiental preventivo. Sus alertas se basan en parámetros de referencia internacional y no sustituyen diagnóstico, equipamiento médico ni sistemas industriales certificados de emergencia.
         </div>
 
         <div class="footer-bottom-bar">
@@ -608,8 +585,10 @@
                 <span class="meta-sep">//</span>
                 <a href="#inicio" class="back-to-top-link">SUBIR ↑</a>
             </div>
-      </footer>
+        </div>
+    </footer>
 
+    <!-- SCRIPTS OBLIGATORIOS (IMPORTANTE MANTENER AL FINAL) -->
     <script src="${pageContext.request.contextPath}/js/script.js?v=5"></script>
     <script>
         if (typeof lucide !== 'undefined') {

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>UMBRAL — Normativa OMS</title>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="estilos/aire.css?v=31">
+    <style>
+        .legal-container { max-width: 800px; margin: 120px auto 80px; padding: 0 24px; }
+        .legal-header { border-bottom: 1px solid rgba(255,255,255,.09); padding-bottom: 24px; margin-bottom: 40px; }
+        .legal-title { font-family: 'Space Grotesk', sans-serif; font-size: 2.5rem; color: #f8fafc; margin-bottom: 10px; }
+        .legal-date { font-family: 'JetBrains Mono', monospace; color: #00d2ff; font-size: 0.85rem; }
+        .legal-section { margin-bottom: 40px; }
+        .legal-section h2 { color: #f8fafc; font-size: 1.4rem; margin-bottom: 16px; border-left: 3px solid #ffcc00; padding-left: 14px; }
+        .legal-section p { color: #cbd5e1; line-height: 1.7; margin-bottom: 14px; font-size: 0.95rem; }
+        .btn-back { display: inline-flex; align-items: center; gap: 8px; color: #00d2ff; text-decoration: none; font-family: 'JetBrains Mono', monospace; font-size: 0.9rem; margin-bottom: 40px; transition: 0.3s; }
+        .btn-back:hover { transform: translateX(-5px); color: #fff; }
+    </style>
+</head>
+<body>
+    <div class="legal-container">
+        <a href="index.jsp" class="btn-back"><i data-lucide="arrow-left" style="width:18px;height:18px;"></i> VOLVER AL DETECTOR</a>
+        <div class="legal-header">
+            <h1 class="legal-title">Referencia Guías OMS</h1>
+            <span class="legal-date">ESTÁNDARES DE CALIDAD DE AIRE GLOBAL</span>
+        </div>
+        <div class="legal-section">
+            <h2>Límites Recomendados (AQG 2021)</h2>
+            <p>Los rangos (Azul, Amarillo, Rojo) que muestra el dashboard de UMBRAL se rigen por la última actualización de las <strong>Guías de Calidad del Aire de la Organización Mundial de la Salud (OMS)</strong>.</p>
+            <p>Para partículas finas (PM2.5), la OMS establece un límite recomendado de exposición de 15 µg/m³ en 24 horas. Para el dióxido de carbono (CO2) en interiores, los estándares de bioseguridad sugieren mantener niveles por debajo de 1000 ppm para evitar letargo y pérdida de concentración.</p>
+        </div>
+    </div>
+    <script>lucide.createIcons();</script>
+</body>
+</html>
